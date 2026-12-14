@@ -433,7 +433,7 @@ func (h *Handler) EvaluateDesign(
 		var err error
 
 		if useGoEngine && h.GoEngine != nil {
-			evaluationResponse, err = h.GoEngine.EvaluateDesign(lastEvaluationResponse.Design, convertedRels)
+			evaluationResponse, err = h.GoEngine.EvaluateDesign(ctx, lastEvaluationResponse.Design, convertedRels)
 		} else {
 			// Use OPA/Rego policy engine (default)
 			evaluationResponse, err = h.Rego.RegoPolicyHandler(lastEvaluationResponse.Design,

@@ -792,7 +792,10 @@ func TestCatalogAlignment(t *testing.T) {
 		}
 		relsInScope := typedDesign.Relationships
 		goStart := time.Now()
-		goTypedDesign, goActions := goEngine.evaluate(deepCopyDesign(typedDesign), relsInScope)
+		goTypedDesign, goActions, goErr := goEngine.evaluate(context.Background(), deepCopyDesign(typedDesign), relsInScope)
+		if goErr != nil {
+			t.Fatalf("goEngine.evaluate failed: %v", goErr)
+		}
 		goTime := time.Since(goStart)
 		totalGoTime += goTime
 

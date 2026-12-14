@@ -593,7 +593,7 @@ func BenchmarkFullPipeline(b *testing.B) {
 		engine := NewGoEngine(log)
 		b.ResetTimer()
 		for i := 0; i < b.N; i++ {
-			engine.evaluate(deepCopyDesign(benchTypedDesign()), typedRelDefs)
+			_, _, _ = engine.evaluate(context.Background(), deepCopyDesign(benchTypedDesign()), typedRelDefs)
 		}
 	})
 
